@@ -1,6 +1,6 @@
 import os
 from langchain_community.vectorstores import FAISS
-from langchain_cohere import CohereRerank
+from langchain_cohere import CohereRerank , CohereEmbeddings
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
@@ -14,7 +14,10 @@ load_dotenv()
 
 client = Client()
 
-embed_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+embeddings = CohereEmbeddings(model="embed-multilingual-v3.0")
+
+
+# embed_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 vector_db = FAISS.load_local("faiss_Astang", embeddings=embed_model, allow_dangerous_deserialization=True)
 bm25 = joblib.load("bm25_Astang.pkl")
 
