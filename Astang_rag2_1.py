@@ -9,15 +9,11 @@ from langchain_community.retrievers import BM25Retriever
 from langchain_classic.retrievers import EnsembleRetriever
 import joblib
 from langsmith import Client
-from dotenv import load_dotenv
-load_dotenv()
 
-client = Client()
-
-#embed_model = CohereEmbeddings(model="embed-multilingual-v3.0")
+embed_model = CohereEmbeddings(model="embed-multilingual-v3.0")
 
 
-embed_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+#embed_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 vector_db = FAISS.load_local("faiss_Astang", embeddings=embed_model, allow_dangerous_deserialization=True)
 bm25 = joblib.load("bm25_Astang.pkl")
 
