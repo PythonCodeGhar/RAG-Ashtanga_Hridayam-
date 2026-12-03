@@ -14,7 +14,7 @@ load_dotenv()
 
 client = Client()
 
-embeddings = CohereEmbeddings(model="embed-multilingual-v3.0")
+embed_model = CohereEmbeddings(model="embed-multilingual-v3.0")
 
 
 # embed_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
