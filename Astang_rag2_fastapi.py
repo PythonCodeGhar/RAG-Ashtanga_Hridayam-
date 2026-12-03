@@ -1,9 +1,12 @@
 from fastapi import FastAPI
-from Astang_rag2_1 import rag
 
 api = FastAPI()
 
-@api.get("/rag")
+@api.get("/")
+def health():
+    return {"status": "ok"}
 
-def bot(query:str):
+@api.get("/rag")
+def bot(query: str):
+    from Astang_rag2_1 import rag   # heavy import happens on the first request
     return rag(query)
