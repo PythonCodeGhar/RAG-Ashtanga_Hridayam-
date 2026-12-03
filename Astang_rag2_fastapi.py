@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-api = FastAPI()
+api1 = FastAPI()
 
 @api.get("/")
 def health():
